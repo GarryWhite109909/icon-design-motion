@@ -1,0 +1,50 @@
+/* icon-design-motion 示例：笔记应用 8 个图标的动效。
+   三拍：起（0ms）→ 传（80ms 起）→ 落（320ms 内开始收束）。一次性，不循环。
+   每个图标用 --an1…--an4 指定各部件的动效原子；--dl* 延迟、--du* 时长、--ea* 缓动。
+   未声明的部件默认 ic-pop。 */
+
+:root {
+  --icon-accent: #0E8F7E;
+  --t1: 120ms;
+  --t2: 200ms;
+  --t3: 320ms;
+  --t4: 480ms;
+  --ease-pluck: cubic-bezier(.2, 1.4, .4, 1);
+  --ease-decay: cubic-bezier(.2, .8, .2, 1);
+}
+
+.ic { display: inline-block; width: 24px; height: 24px; flex: none; overflow: visible; color: inherit; vertical-align: -5px; }
+.ic .o { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; stroke-miterlimit: 2.2; }
+.ic .v { fill: var(--icon-accent); stroke: none; }
+.ic .d { stroke-dasharray: 1 1.2; }
+.ic .p1, .ic .p2, .ic .p3, .ic .p4 { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* ---------- 动效原子（这套用到 6 个） ---------- */
+@keyframes ic-pop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@keyframes ic-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ic-swing { 0% { transform: rotate(0deg); } 35% { transform: rotate(var(--sw, -14deg)); } 70% { transform: rotate(calc(var(--sw, -14deg) * -.3)); } 100% { transform: rotate(0deg); } }
+@keyframes ic-drop { 0% { transform: translateY(-5px); opacity: 0; } 55% { transform: translateY(0); opacity: 1; } 78% { transform: translateY(-1.4px); } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes ic-nod { 0% { transform: translateY(0); } 45% { transform: translateY(var(--dy, -2px)); } 100% { transform: translateY(0); } }
+@keyframes ic-turn { 0% { transform: rotate(0deg); } 55% { transform: rotate(var(--rot, 90deg)); } 100% { transform: rotate(0deg); } }
+
+/* ---------- 触发：.play 由脚本添加（每次进入都重播），其余是悬停 / 聚焦 ---------- */
+:is(.play, .icon-btn:hover, .icon-btn:focus-visible) .ic .p1 { animation: var(--an1, ic-pop) var(--du1, var(--t3)) var(--ea1, var(--ease-pluck)) var(--dl1, 0ms) both; }
+:is(.play, .icon-btn:hover, .icon-btn:focus-visible) .ic .p2 { animation: var(--an2, ic-pop) var(--du2, var(--t3)) var(--ea2, var(--ease-pluck)) var(--dl2, 80ms) both; }
+:is(.play, .icon-btn:hover, .icon-btn:focus-visible) .ic .p3 { animation: var(--an3, ic-pop) var(--du3, var(--t3)) var(--ea3, var(--ease-pluck)) var(--dl3, 160ms) both; }
+:is(.play, .icon-btn:hover, .icon-btn:focus-visible) .ic .p4 { animation: var(--an4, ic-pop) var(--du4, var(--t3)) var(--ea4, var(--ease-pluck)) var(--dl4, 240ms) both; }
+
+/* ---------- 每个图标只写它和默认值不同的部分 ---------- */
+.ic-note { --an2: ic-draw; --an3: ic-draw; --ea2: var(--ease-decay); --ea3: var(--ease-decay); }
+.ic-search { --an2: ic-turn; --rot: 12deg; --an3: ic-nod; --dy: 1.5px; }
+.ic-tag .p1 { transform-origin: 28% 25%; }   /* 绕孔摆 */
+.ic-tag { --an1: ic-swing; --sw: -10deg; --an2: ic-pop; }
+.ic-pin { --an1: ic-drop; --an2: ic-draw; --ea2: var(--ease-decay); --an3: ic-nod; --dy: -1.5px; }
+.ic-archive { --an1: ic-nod; --dy: -2.5px; --an2: ic-pop; }
+.ic-trash { --an1: ic-nod; --dy: -2px; --an2: ic-swing; --sw: 5deg; --an3: ic-pop; }
+.ic-sync .p1, .ic-sync .p2 { transform-box: view-box; transform-origin: 12px 12px; }   /* 绕图标中心转 */
+.ic-sync { --an1: ic-turn; --an2: ic-turn; --rot: 180deg; --du2: var(--t4); --an3: ic-pop; }
+.ic-share { --an4: ic-draw; --ea4: var(--ease-decay); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic .p1, .ic .p2, .ic .p3, .ic .p4 { animation: none !important; }
+}

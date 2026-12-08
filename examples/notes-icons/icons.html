@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔记应用图标 · 示例</title>
+<style>:root{--icon-accent:#0E8F7E;--t1:120ms;--t2:200ms;--t3:320ms;--t4:480ms;--ease-pluck:cubic-bezier(.2,1.4,.4,1);--ease-decay:cubic-bezier(.2,.8,.2,1);--ease-wave:cubic-bezier(.4,0,.2,1);}</style>
+<link rel="stylesheet" href="icons.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--pg-paper:#fbfaf8;--pg-card:#fff;--pg-ink:#1b1b1f;--pg-ink2:#55555f;--pg-ink3:#8a8a94;--pg-line:#e6e3dd}
+html[data-theme="dark"]{--pg-paper:#14151a;--pg-card:#1c1e25;--pg-ink:#f2f2f5;--pg-ink2:#b9b9c2;--pg-ink3:#7d7d88;--pg-line:#2b2d36}
+body{margin:0;padding:40px 32px 72px;font:14px/1.6 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--pg-ink);background:var(--pg-paper)}
+.wrap{max-width:1080px;margin:0 auto}
+h1{margin:0 0 6px;font-size:28px;letter-spacing:.02em}
+h2{margin:40px 0 12px;font-size:16px;font-weight:600}
+.lede{margin:0 0 20px;max-width:720px;color:var(--pg-ink2)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:12px 16px;border:1px solid var(--pg-line);border-radius:14px;background:var(--pg-card)}
+.ctl button{height:32px;padding:0 14px;border:0;border-radius:16px;background:var(--pg-ink);color:var(--pg-paper);font:inherit;font-size:13px;cursor:pointer}
+.ctl label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--pg-ink2);cursor:pointer}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:0}
+.spec div{padding:10px 12px;border:1px solid var(--pg-line);border-radius:12px;background:var(--pg-card)}
+.spec dt{font-size:11px;color:var(--pg-ink3)}
+.spec dd{margin:2px 0 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cell{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--pg-line);border-radius:14px;background:var(--pg-card);cursor:default}
+.cell:hover{border-color:var(--pg-ink3)}
+.cell .ic{width:var(--cell-size,24px);height:var(--cell-size,24px)}
+.atom .ic{width:var(--atom-size,32px);height:var(--atom-size,32px)}
+.cell strong{display:block;font-size:14px;font-weight:600}
+.cell small{display:block;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--pg-ink3)}
+.cell em{display:block;margin-top:2px;font-style:normal;font-size:12px;line-height:1.5;color:var(--pg-ink2)}
+.atoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.atom{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--pg-line);border-radius:12px;background:var(--pg-card);cursor:default}
+.atom strong{display:block;font-size:13px}
+.atom small{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--pg-ink3)}
+.note{margin:14px 0 0;font-size:12px;color:var(--pg-ink3)}
+@media (max-width:640px){body{padding:24px 16px 48px}}
+</style>
+<style>
+.freeze .ic .p1, .freeze .ic .p2, .freeze .ic .p3, .freeze .ic .p4 { animation-delay: -150ms !important; animation-play-state: paused !important; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<h1>笔记应用图标 · 示例</h1>
+<p class="lede">24 网格 · 1.5 线宽 · square / miter。每个图标 = 主体轮廓 + 1–4 个可动部件；动效按节拍播放，一次性、不循环、回到原位。</p>
+<div class="ctl">
+  <button id="playAll" type="button">全部播放一次</button>
+  <label><input type="checkbox" id="freeze"> 冻结在动画中段</label>
+  <label><input type="checkbox" id="big"> 放大到 48px</label>
+  <label><input type="checkbox" id="dark"> 深色背景</label>
+</div>
+<h2>规格</h2>
+<dl class="spec"><div><dt>网格 / live area</dt><dd>24 / pad 2</dd></div><div><dt>线宽</dt><dd>1.5</dd></div><div><dt>端点 / 转角</dt><dd>square / miter</dd></div><div><dt>圆角上限</dt><dd>1</dd></div><div><dt>色彩槽位</dt><dd>line=o  fill=f  accent=v  accentLine=vs  draw=d</dd></div><div><dt>可动部件</dt><dd>p1 p2 p3 p4</dd></div><div><dt>节拍</dt><dd>0 / 80 / 320 ms</dd></div><div><dt>细节密度</dt><dd>≤ 5 个元素</dd></div><div><dt>命名</dt><dd>kebab-case</dd></div></dl>
+<h2>笔记动作 · 8</h2>
+<div class="grid"><div class="cell" data-key="note"><svg class="ic ic-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="v p1" d="M15 3.5v4h4z"/><path class="o" d="M6 3.5h9l4 4V20.5H6z"/><path class="o d p2" pathLength="1" d="M9 12h7"/><path class="o d p3" pathLength="1" d="M9 16h5"/></svg><span><strong>新建笔记</strong><small>note</small><em>折角亮起 → 两行依次写出</em></span></div><div class="cell" data-key="search"><svg class="ic ic-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="v p1" x="10.2" y="7.2" width="3.6" height="3.6" rx="0.6"/><path class="o p2" d="M10.5 4.5h3l3 3v3l-3 3h-3l-3-3v-3z"/><path class="o p3" d="M15 15l5 5"/></svg><span><strong>搜索</strong><small>search</small><em>镜片里的高光亮起 → 镜片转 12° → 手柄外探</em></span></div><div class="cell" data-key="tag"><svg class="ic ic-tag" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="o p1" d="M4 11.5V4.5h7l9 9-7 7z"/><circle class="v p2" cx="8.5" cy="8.5" r="1.5"/></svg><span><strong>标签</strong><small>tag</small><em>标签绕孔轻摆 → 孔点亮</em></span></div><div class="cell" data-key="pin"><svg class="ic ic-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="v p1" x="9.5" y="9" width="5" height="6" rx="0.8"/><path class="o d p2" pathLength="1" d="M12 15v6"/><path class="o p3" d="M7 4.5h10l-1.5 4.5h-7z"/></svg><span><strong>置顶</strong><small>pin</small><em>钉身落下 → 钉杆扎进 → 钉帽回弹</em></span></div><div class="cell" data-key="archive"><svg class="ic ic-archive" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="o" x="4" y="10" width="16" height="10" rx="1"/><path class="o p1" d="M3 6.5h18V10H3z"/><rect class="v p2" x="10" y="14" width="4" height="2.4" rx="0.6"/></svg><span><strong>归档</strong><small>archive</small><em>盖子抬起 → 把手亮起</em></span></div><div class="cell" data-key="trash"><svg class="ic ic-trash" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="o p1" d="M4 8.5h16M9.5 8.5V6h5v2.5"/><path class="o p2" d="M6.5 8.5h11l-1 12h-9z"/><rect class="v p3" x="11" y="11.5" width="2" height="6" rx="0.5"/></svg><span><strong>删除</strong><small>trash</small><em>盖子弹起 → 桶身轻晃 → 竖条亮起</em></span></div><div class="cell" data-key="sync"><svg class="ic ic-sync" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="o p1" d="M5 15V8h7M9 5l3 3-3 3"/><path class="o p2" d="M19 9v7h-7M15 19l-3-3 3-3"/><circle class="v p3" cx="12" cy="12" r="1.4"/></svg><span><strong>同步</strong><small>sync</small><em>两支箭头绕中心转半圈 → 中心点点亮</em></span></div><div class="cell" data-key="share"><svg class="ic ic-share" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="o p1" cx="6" cy="12" r="2.4"/><circle class="v p2" cx="18" cy="7.5" r="2.4"/><circle class="o p3" cx="18" cy="16.5" r="2.4"/><path class="o d p4" pathLength="1" d="M8.4 11.2l7.2-2.9M8.4 12.8l7.2 2.9"/></svg><span><strong>分享</strong><small>share</small><em>三个点依次亮起 → 连线画出</em></span></div></div>
+<h2>动效原子 · 6</h2>
+<div class="atoms"><div class="atom" data-atom="ic-pop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle class="v p1" cx="12" cy="12" r="4"/></svg><span><strong>pop</strong><small>ic-pop</small></span></div><div class="atom" data-atom="ic-draw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="o d p1" pathLength="1" d="M4 12h16"/></svg><span><strong>draw</strong><small>ic-draw</small></span></div><div class="atom" data-atom="ic-swing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="o p1" x="9" y="4" width="6" height="16" rx="2"/></svg><span><strong>swing</strong><small>ic-swing</small></span></div><div class="atom" data-atom="ic-drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="o p1" d="M6 9l6 6 6-6"/></svg><span><strong>drop</strong><small>ic-drop</small></span></div><div class="atom" data-atom="ic-nod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="o p1" d="M6 9l6 6 6-6"/></svg><span><strong>nod</strong><small>ic-nod</small></span></div><div class="atom" data-atom="ic-turn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect class="o p1" x="9" y="4" width="6" height="16" rx="2"/></svg><span><strong>turn</strong><small>ic-turn</small></span></div></div>
+<p class="note">原子可以叠加：每个图标用 --anN 给部件指定原子，--dlN / --duN / --eaN 指定延迟、时长、缓动。冻结中段用于静态检查动效是否真的在动、有没有出界。</p>
+</div>
+<script>
+(function(){
+  var wrap=document.getElementById("wrap");
+  var freeze=document.getElementById("freeze"),big=document.getElementById("big"),dark=document.getElementById("dark");
+  var cells=Array.prototype.slice.call(document.querySelectorAll(".cell,.atom"));
+  var timers=new WeakMap();
+  var q=new URLSearchParams(location.search);
+  var baseSize=q.get("size")?parseInt(q.get("size"),10):24;
+  function setSize(px){wrap.style.setProperty("--cell-size",px+"px");}
+  setSize(baseSize);
+  function play(el,delay){
+    setTimeout(function(){
+      el.classList.remove("play");
+      void el.offsetWidth;
+      el.classList.add("play");
+      clearTimeout(timers.get(el));
+      timers.set(el,setTimeout(function(){el.classList.remove("play");},900));
+    },delay||0);
+  }
+  cells.forEach(function(el){el.addEventListener("pointerenter",function(){if(!freeze.checked)play(el);});});
+  freeze.addEventListener("change",function(){wrap.classList.toggle("freeze",freeze.checked);cells.forEach(function(el){el.classList.toggle("play",freeze.checked);});});
+  big.addEventListener("change",function(){setSize(big.checked?48:baseSize);});
+  dark.addEventListener("change",function(){document.documentElement.setAttribute("data-theme",dark.checked?"dark":"light");});
+  document.getElementById("playAll").addEventListener("click",function(){
+    freeze.checked=false;wrap.classList.remove("freeze");
+    cells.forEach(function(el,i){play(el,i*40);});
+  });
+  if(q.get("freeze")==="1"){freeze.checked=true;wrap.classList.add("freeze");cells.forEach(function(el){el.classList.add("play");});}
+  if(q.get("big")==="1"){big.checked=true;setSize(48);}
+  if(q.get("dark")==="1"){dark.checked=true;document.documentElement.setAttribute("data-theme","dark");}
+})();
+</script>
+</body>
+</html>

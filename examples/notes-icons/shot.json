@@ -1,0 +1,21 @@
+{
+  "file": "icons.html",
+  "query": "freeze=1",
+  "width": 1280,
+  "height": 900,
+  "dpr": 2,
+  "wait": 1200,
+  "steps": [
+    {
+      "eval": "document.querySelectorAll('.cell').length",
+      "log": true
+    },
+    {
+      "eval": "document.querySelectorAll('.atom').length",
+      "log": true
+    },
+    {
+      "shot": "preview.png"
+    }
+  ]
+}
